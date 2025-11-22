@@ -38,15 +38,26 @@ html, body, #root {
   max-width: calc(100% - 2rem);
 }
 
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.header-left {
+  text-align: left;
+}
+
 .title {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.25rem 0;
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: 0.2px;
 }
 
 .status {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -54,7 +65,7 @@ html, body, #root {
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 1rem;
   margin-bottom: 0.8rem;
 }
 
@@ -79,8 +90,37 @@ html, body, #root {
 }
 
 .square:disabled {
-  opacity: 0.9;
+  opacity: 1;
   cursor: default;
+  color: var(--primary);
+}
+
+.restart-button.icon-restart {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid #e6e7eb;
+  background: transparent;
+  cursor: pointer;
+  color: var(--primary);
+  transition: background 120ms, transform 120ms, box-shadow 120ms;
+}
+
+.restart-button.icon-restart:hover {
+  background: rgba(17,24,39,0.04);
+  transform: translateY(-2px);
+}
+
+.restart-button.icon-restart svg {
+  display: block;
+}
+
+.restart-button.icon-restart:focus {
+  outline: 2px solid rgba(59,130,246,0.24);
+  outline-offset: 2px;
 }
 
 .controls {
@@ -106,4 +146,5 @@ html, body, #root {
   .board { gap: 6px; }
   .square { width: 64px; height: 64px; font-size: 1.5rem; }
   .game { width: 260px; }
+  .restart-button.icon-restart { width: 36px; height: 36px; }
 }
